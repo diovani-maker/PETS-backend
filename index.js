@@ -13,7 +13,7 @@ app.get('/', (req, res) => {
     res.send("Hello from Node API Server for Pets");
 });
 
-mongoose.connect("mongodb+srv://diovani_db_user_pets:2nUBxW0REAjFqyyZ@backenddb.r67je0z.mongodb.net/?retryWrites=true&w=majority&appName=BackendDB")
+mongoose.connect("ALTERAR")
     .then(() => {
         console.log("Connected to database!");
         app.listen(3000, () => {
@@ -23,3 +23,4 @@ mongoose.connect("mongodb+srv://diovani_db_user_pets:2nUBxW0REAjFqyyZ@backenddb.
     .catch(() => {
         console.log("Connection failed!");
     });
+
