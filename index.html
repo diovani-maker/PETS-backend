@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        input {
+            margin: 5px 0;
+            padding: 8px;
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Pet Management</h1>
+
+    <!-- Form to Create a Pet -->
+    <h2>Create Pet</h2>
+    <form id="createPetForm">
+        <input type="text" id="name" placeholder="Pet Name" required /><br>
+        <input type="text" id="species" placeholder="Species" required /><br>
+        <input type="text" id="breed" placeholder="Breed" /><br>
+        <input type="number" id="age" placeholder="Age" required /><br>
+        <input type="text" id="owner" placeholder="Owner Name" required /><br>
+        <button type="submit">Create Pet</button>
+    </form>
+
+    <!-- List of Pets -->
+    <h2>Pets List</h2>
+    <div id="petsList"></div>
+
+    <script>
+        // Create Pet
+        document.getElementById("createPetForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const petData = {
+                name: document.getElementById("name").value,
+                species: document.getElementById("species").value,
+                breed: document.getElementById("breed").value,
+                age: document.getElementById("age").value,
+                owner: document.getElementById("owner").value
+            };
+
+            const response = await fetch('http://localhost:3000/api/pets', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(petData)
+            });
+
+            if (response.ok) {
+                alert('Pet created!');
+                loadPets(); // Refresh the pet list
+            }
+        });
+
+        // Load Pets
+        async function loadPets() {
+            const response = await fetch('http://localhost:3000/api/pets');
+            const pets = await response.json();
+            const petsList = document.getElementById("petsList");
+            petsList.innerHTML = pets.map(pet => `
+                <div>
+                    <h3>${pet.name}</h3>
+                    <p>Species: ${pet.species}</p>
+                    <p>Breed: ${pet.breed || 'N/A'}</p>
+                    <p>Age: ${pet.age}</p>
+                    <p>Owner: ${pet.owner}</p>
+                </div>
+            `).join('');
+        }
+
+        // Initial Load
+        loadPets();
+    </script>
+</body>
+</html>
