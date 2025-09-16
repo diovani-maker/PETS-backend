@@ -22,7 +22,7 @@
 <body>
     <h1>Pet Management</h1>
 
-    <!-- Form to Create a Pet -->
+    <!-- Formulário -->
     <h2>Create Pet</h2>
     <form id="createPetForm">
         <input type="text" id="name" placeholder="Pet Name" required /><br>
@@ -38,7 +38,7 @@
     <div id="petsList"></div>
 
     <script>
-        // Create Pet
+        //Create Pet
         document.getElementById("createPetForm").addEventListener("submit", async function(event) {
             event.preventDefault();
 
@@ -60,11 +60,11 @@
 
             if (response.ok) {
                 alert('Pet created!');
-                loadPets(); // Refresh the pet list
+                loadPets(); // Refresh list
             }
         });
 
-        // Load Pets
+        //Load Pets
         async function loadPets() {
             const response = await fetch('http://localhost:3000/api/pets');
             const pets = await response.json();
